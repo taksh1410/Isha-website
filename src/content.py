@@ -2,7 +2,7 @@
 
 SITE = {
     "name": "Nirgudkar Healthcare",
-    "doctor": "Dr Isha Nirgudkar",
+    "doctor": "Dr. Isha N Dhody",
     "tagline": "Thoughtful, modern eye care in Thane",
     "city": "Thane, Maharashtra",
     # TODO: replace with real details
@@ -51,7 +51,7 @@ DOCTOR = {
         ("FAICO", "earned early in her career"),
     ],
     "bio": [
-        "Dr Isha Nirgudkar is a cataract and phaco surgeon who grew up in Thane and has returned home to practise. "
+        "Dr. Isha N Dhody is a cataract and phaco surgeon who grew up in Thane and has returned home to practise. "
         "Early in her career she has already performed more than 5,000 eye surgeries, including over 4,000 independent "
         "cataract surgeries and more than 1,000 phacoemulsification procedures, many of them complicated cases.",
         "She earned the FAICO (Fellowship of the All India Collegium of Ophthalmology) in Cataract and Phacoemulsification "
@@ -103,7 +103,7 @@ FAQ = [
      "Healthy adults with no symptoms are generally advised to have a baseline exam in their 20s and 30s, "
      "more often from about 40 onwards, and every one to two years after 60. People with diabetes, a family history "
      "of glaucoma, high myopia or other risk factors usually need yearly or more frequent exams. "
-     "Dr Nirgudkar will set a schedule that suits you.",
+     "Dr. Dhody will set a schedule that suits you.",
      [("American Academy of Ophthalmology – Eye exam frequency", "https://www.aao.org/eye-health/tips-prevention/how-often-get-eye-exam"),
       ("NHS – Eye tests", "https://www.nhs.uk/nhs-services/opticians/eye-tests/")]),
     ("What are the warning signs that need urgent attention?",

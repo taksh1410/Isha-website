@@ -108,7 +108,7 @@ CLINIC_SCHEMA = {
     "medicalSpecialty": "Ophthalmology", "telephone": SITE["phone"], "email": SITE["email"],
     "address": {"@type": "PostalAddress", "streetAddress": SITE["address"], "addressLocality": "Thane",
                 "addressRegion": "Maharashtra", "addressCountry": "IN"},
-    "employee": {"@type": "Physician", "name": SITE["doctor"], "medicalSpecialty": "Ophthalmology", "image": "assets/dr-isha-nirgudkar.jpg", "description": DOCTOR["credentials"]},
+    "employee": {"@type": "Physician", "name": SITE["doctor"], "medicalSpecialty": "Ophthalmology", "image": "assets/dr-isha-dhody.jpg", "description": DOCTOR["credentials"]},
 }
 
 
@@ -127,7 +127,7 @@ def build():
     <ul class="trust"><li>5,000+ surgeries</li><li>FAICO (Cataract)</li><li>English · हिंदी · मराठी</li></ul>
   </div>
   <figure class="hero-photo">
-    <img src="assets/dr-isha-nirgudkar.jpg" alt="{escape(SITE['doctor'])}, ophthalmologist" width="800" height="1000">
+    <img src="assets/dr-isha-dhody.jpg" alt="{escape(SITE['doctor'])}, ophthalmologist" width="800" height="1000">
     <figcaption><strong>{escape(SITE['doctor'])}</strong><span>{escape(DOCTOR['credentials'])}</span></figcaption>
     <div class="badge"><strong>5,000+</strong><span>surgeries</span></div>
   </figure>
@@ -142,7 +142,7 @@ def build():
 </div></section>
 
 <section class="section tint"><div class="wrap split">
-  <img class="portrait" src="assets/dr-isha-nirgudkar-sm.jpg" alt="{escape(SITE['doctor'])}" width="400" height="500" loading="lazy">
+  <img class="portrait" src="assets/dr-isha-dhody-sm.jpg" alt="{escape(SITE['doctor'])}" width="400" height="500" loading="lazy">
   <div>
     <p class="eyebrow">Meet your doctor</p>
     <h2>{escape(SITE['doctor'])}</h2>
@@ -184,13 +184,13 @@ def build():
     research = "".join(f"<li>{escape(x)}</li>" for x in DOCTOR["research"])
     page("about.html", f"About {SITE['doctor']} – Cataract & Phaco Surgeon, Thane | {SITE['name']}", f"""
 <section class="page-hero"><div class="wrap split about-hero">
-  <img class="portrait" src="assets/dr-isha-nirgudkar.jpg" alt="{escape(SITE['doctor'])}" width="800" height="1000">
+  <img class="portrait" src="assets/dr-isha-dhody.jpg" alt="{escape(SITE['doctor'])}" width="800" height="1000">
   <div>
     <p class="eyebrow">About the doctor</p><h1>{escape(SITE['doctor'])}</h1>
     <p class="creds">{escape(DOCTOR['credentials'])}</p>
     <p class="lead">Consultant ophthalmologist and cataract surgeon, Thane</p>
     <div class="mini-stats">{stats_html}</div>
-    <a class="btn" href="contact.html#book">Book with Dr Nirgudkar</a>
+    <a class="btn" href="contact.html#book">Book with Dr. Dhody</a>
   </div>
 </div></section>
 <section class="section"><div class="wrap two-col">
@@ -211,7 +211,7 @@ def build():
 </div></section>
 <section class="section"><div class="wrap narrow center-text">
   <p class="eyebrow">Beyond the clinic</p><h2>Eye care that reaches everyone</h2>
-  <p>From operating on the Lifeline Express in Odisha to rural eye camps in Maharashtra and school screening for underprivileged children, Dr Nirgudkar believes good eye care should be accessible to all. Outside work she has trained in Kathak for eight years and captained her table tennis and squash teams.</p>
+  <p>From operating on the Lifeline Express in Odisha to rural eye camps in Maharashtra and school screening for underprivileged children, Dr. Dhody believes good eye care should be accessible to all. Outside work she has trained in Kathak for eight years and captained her table tennis and squash teams.</p>
 </div></section>
 <section class="cta-band"><div class="wrap"><h2>Considering cataract surgery?</h2><p>Get an honest assessment from an experienced cataract surgeon.</p><a class="btn btn-light" href="contact.html#book">Book a consultation</a></div></section>
 """, f"{SITE['doctor']}: MBBS, DNB, FAICO cataract and phaco surgeon in Thane with 5,000+ eye surgeries.", "about.html", CLINIC_SCHEMA)

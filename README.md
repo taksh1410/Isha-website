@@ -1,6 +1,6 @@
 # Nirgudkar Healthcare website
 
-Static website for **Nirgudkar Healthcare**, the eye clinic of Dr Isha Nirgudkar in Thane.
+Static website for **Nirgudkar Healthcare**, the eye clinic of Dr. Isha N Dhody in Thane.
 
 Pages: Home, About, Services, FAQ (12 questions, each with sources), Blog (5 referenced articles), Contact (appointment form that opens WhatsApp).
 
