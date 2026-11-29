@@ -9,7 +9,7 @@ SITE = {
     "phone": "+91 00000 00000",
     "phone_href": "+910000000000",
     "email": "contact@example.com",
-    "address": "Clinic address, Thane West, Maharashtra 400601",
+    "address": "Clinic address, Thane West, Maharashtra 400602",
     "hours": [
         ("Monday – Saturday", "10:00 am – 1:00 pm, 5:00 pm – 8:00 pm"),
         ("Sunday", "By appointment"),
@@ -21,22 +21,81 @@ SITE = {
 
 SERVICES = [
     ("👁️", "Comprehensive eye examination",
-     "Vision testing, eye pressure, and a dilated retinal check to catch problems early."),
-    ("🔍", "Cataract evaluation & surgery guidance",
-     "Clear explanation of when surgery helps, lens options, and what recovery looks like."),
-    ("🩸", "Diabetic eye screening",
-     "Retina checks for people with diabetes, where early detection protects sight."),
+     "Vision testing, eye pressure and a dilated retinal check for adults and children, with accurate spectacle prescriptions."),
+    ("🔬", "Cataract & phaco surgery",
+     "Stitch-less phacoemulsification, including complicated and hard cataracts, often under topical (drop) anaesthesia."),
+    ("✨", "Premium lens implants",
+     "Advanced monofocal, toric, multifocal and EDOF lenses, chosen around your lifestyle and eye measurements."),
     ("🎯", "Glaucoma assessment",
-     "Pressure, optic nerve and visual field evaluation, plus long-term monitoring."),
+     "Pressure, optic nerve and visual field evaluation, laser iridotomy and long-term monitoring."),
+    ("🩸", "Diabetic & retina screening",
+     "Dilated retina checks for diabetes and other retinal disorders, with timely referral for treatment."),
+    ("🌿", "Pterygium & eyelid surgery",
+     "Pterygium excision with conjunctival autograft (glue or suture technique) and chalazion removal."),
+    ("⚡", "YAG laser procedures",
+     "YAG capsulotomy for clouding after cataract surgery and YAG iridotomy for narrow angles."),
     ("💧", "Dry eye & allergy care",
      "Relief for burning, watering and screen-related discomfort."),
     ("🧒", "Paediatric eye care",
      "Gentle vision screening, squint and lazy-eye checks, and myopia control advice."),
-    ("👓", "Spectacles & contact lens advice",
-     "Accurate prescriptions and honest guidance on glasses and lenses."),
     ("🚨", "Eye infections & injuries",
      "Prompt assessment of red eye, pain, foreign bodies and sudden vision change."),
 ]
+
+DOCTOR = {
+    "credentials": "MBBS, DNB (Ophthalmology), FAICO (Cataract), Fellowship in Cataract & IOL",
+    "stats": [
+        ("5,000+", "eye surgeries performed"),
+        ("4,000+", "independent cataract surgeries"),
+        ("1,000+", "phacoemulsification surgeries"),
+        ("FAICO", "earned early in her career"),
+    ],
+    "bio": [
+        "Dr Isha Nirgudkar is a cataract and phaco surgeon who grew up in Thane and has returned home to practise. "
+        "Early in her career she has already performed more than 5,000 eye surgeries, including over 4,000 independent "
+        "cataract surgeries and more than 1,000 phacoemulsification procedures, many of them complicated cases.",
+        "She earned the FAICO (Fellowship of the All India Collegium of Ophthalmology) in Cataract and Phacoemulsification "
+        "early in her career, completed an 18-month Fellowship in Cataract and IOL at Sankara Eye Hospital, Panvel, and has "
+        "cleared two parts of the International Council of Ophthalmology's FICO examinations.",
+        "Before founding her own clinic she worked as a consultant at Pramukhswami Eye Hospital, Sion, and at Thane Eye "
+        "Care Hospital, and operated on patients aboard the Lifeline Express, India's hospital train, with the Impact "
+        "India Foundation. She regularly conducts eye camps in rural Maharashtra.",
+    ],
+    "expertise": [
+        "Phacoemulsification with advanced monofocal, toric, multifocal and EDOF lenses",
+        "Complicated cataract: posterior capsule rupture, zonular dialysis with capsular tension ring, anterior vitrectomy, iris-claw lens",
+        "Hard cataracts and topical-anaesthesia surgery",
+        "Pterygium excision with conjunctival autograft (glue and suture)",
+        "YAG capsulotomy and YAG iridotomy",
+        "Paediatric eye checks and spectacle prescription",
+    ],
+    "education": [
+        ("FAICO – Cataract & Phacoemulsification", "All India Ophthalmological Society (AIOS)"),
+        ("Fellowship in Cataract & IOL (18 months, 2,500+ surgeries)", "Sankara Eye Hospital, Panvel · 2025"),
+        ("FICO – two parts cleared", "International Council of Ophthalmology · 2024"),
+        ("DNB Ophthalmology – first attempt, first class", "Dr Agarwal's Eye Hospital, Cuttack · 2023"),
+        ("MBBS – first class, distinction in first year", "Kasturba Medical College, Manipal University, Mangalore · 2020"),
+    ],
+    "experience": [
+        ("Consultant Ophthalmologist", "Nirgudkar Healthcare & Eye Clinic, Thane", "2026 – present"),
+        ("Consultant", "Pramukhswami Eye Hospital, Sion, Mumbai", "2025 – 2026"),
+        ("Consultant", "Thane Eye Care Hospital, Thane", "2025"),
+        ("Cataract surgeon, Lifeline Express", "Impact India Foundation, Angul, Odisha", "2023"),
+    ],
+    "talks": [
+        ("APAO 2024, Bali", "Lacrimal gland botulinum toxin injection in intractable epiphora; Stargardt disease in siblings"),
+        ("APAO–AIOC 2025, New Delhi", "Road to clarity: ocular health among auto-rickshaw drivers"),
+        ("VISION 2020 India, Ahmedabad, 2025", "From blur to bright: school eye screening for underprivileged children"),
+        ("Bombay Ophthalmic Association 2026", "Invited speaker, Conversations beyond Ophthalmology"),
+        ("EIZOCON 2022, OSOCON 2021, WOS 2021, LVPEI Eye-PEP 2021", "Paediatric cataract membranectomy, glued IOL, optic neuritis and more"),
+    ],
+    "research": [
+        "Efficacy of lacrimal gland botulinum toxin injection in intractable epiphora: a prospective study (accepted)",
+        "Assessing astigmatic prediction errors: a comparison of two toric IOL calculation methods",
+        "Impact of a school-based eye screening initiative for underprivileged children in Western India",
+    ],
+    "languages": "English, Hindi, Marathi and Odia",
+}
 
 # Each FAQ: question, answer (HTML), list of (label, url) sources
 FAQ = [

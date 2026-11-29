@@ -47,7 +47,6 @@ h1 em{font-style:italic;color:var(--teal-2)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:1.6rem 0}
 .trust{display:flex;flex-wrap:wrap;gap:18px;padding:0;margin:0;list-style:none;color:var(--muted);font-size:.92rem}
 .trust li::before{content:"✓ ";color:var(--teal-2);font-weight:700}
-.hero-art svg{width:100%;filter:drop-shadow(var(--shadow))}
 
 .section{padding:72px 0}
 .tint{background:var(--tint)}
@@ -118,8 +117,47 @@ h1 em{font-style:italic;color:var(--teal-2)}
   .nav.open{display:flex}
   .btn-sm{margin:8px 0 0;text-align:center}
   .hero-grid,.split,.footer-grid{grid-template-columns:1fr}
-  .hero-art{max-width:320px;margin:0 auto;order:-1}
   .portrait{max-width:300px}
   .section{padding:52px 0}
 }
 @media (max-width:480px){.topbar span{display:none}.topbar .wrap{justify-content:center}}
+
+/* Doctor profile */
+.hero-photo{position:relative;margin:0;max-width:440px;justify-self:end}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:200px 200px 28px 28px;box-shadow:var(--shadow);background:var(--tint)}
+.hero-photo figcaption{position:absolute;left:-28px;bottom:28px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);max-width:270px}
+.hero-photo figcaption strong{display:block;font-family:var(--serif);color:var(--teal)}
+.hero-photo figcaption span{font-size:.78rem;color:var(--muted);line-height:1.4;display:block}
+.badge{position:absolute;top:26px;right:-14px;background:var(--sand);color:#3b220c;border-radius:50%;width:104px;height:104px;display:grid;place-content:center;text-align:center;box-shadow:var(--shadow)}
+.badge strong{font:600 1.35rem var(--serif)}.badge span{font-size:.75rem;font-weight:600}
+.stats{background:var(--teal);color:#cfe6e4;padding:30px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats strong,.mini-stats strong{display:block;font:600 2rem var(--serif);color:#fff}
+.stats span{font-size:.9rem}
+img.portrait{width:100%;height:auto;object-fit:cover;display:block}
+.creds{font-weight:600;color:var(--teal-2);font-size:.95rem;margin-top:-.3em}
+.ticks{list-style:none;padding:0}
+.ticks li{padding-left:28px;position:relative;margin-bottom:.5em}
+.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--tint);color:var(--teal-2);font-size:.75rem;display:grid;place-items:center;font-weight:700}
+.about-hero{align-items:center}
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:1.4rem 0;max-width:460px}
+.mini-stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mini-stats strong{color:var(--teal);font-size:1.5rem}
+.mini-stats span{font-size:.82rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{border-left:2px solid var(--sand);padding:0 0 16px 16px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.timeline li:last-child{padding-bottom:0}
+.timeline strong,.talks strong{display:block;font-size:.95rem;color:var(--ink)}
+.timeline span,.talks span{font-size:.85rem;color:var(--muted)}
+.talks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.talks li{background:#fff;border-radius:14px;padding:18px;border-left:4px solid var(--teal-2)}
+.center-text{text-align:center}
+@media (max-width:900px){
+  .hero-photo{justify-self:center;order:-1;max-width:320px}
+  .hero-photo figcaption{left:-8px}.badge{right:-6px;width:88px;height:88px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+}

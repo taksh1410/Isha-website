@@ -4,7 +4,7 @@ import os
 from datetime import date
 from html import escape
 
-from content import SITE, SERVICES, FAQ, BLOG
+from content import SITE, SERVICES, FAQ, BLOG, DOCTOR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
@@ -108,29 +108,32 @@ CLINIC_SCHEMA = {
     "medicalSpecialty": "Ophthalmology", "telephone": SITE["phone"], "email": SITE["email"],
     "address": {"@type": "PostalAddress", "streetAddress": SITE["address"], "addressLocality": "Thane",
                 "addressRegion": "Maharashtra", "addressCountry": "IN"},
-    "employee": {"@type": "Physician", "name": SITE["doctor"], "medicalSpecialty": "Ophthalmology"},
+    "employee": {"@type": "Physician", "name": SITE["doctor"], "medicalSpecialty": "Ophthalmology", "image": "assets/dr-isha-nirgudkar.jpg", "description": DOCTOR["credentials"]},
 }
 
 
 def build():
     posts = sorted(BLOG, key=lambda p: p["date"], reverse=True)
+    stats_html = "".join(f'<div><strong>{n}</strong><span>{escape(l)}</span></div>' for n, l in DOCTOR["stats"])
 
     # Home
     page("index.html", f"{SITE['name']} | Eye Specialist in Thane – {SITE['doctor']}", f"""
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">Eye clinic in Thane</p>
-    <h1>Clear vision, <em>clearly explained.</em></h1>
-    <p class="lead">{escape(SITE['doctor'])} offers careful, unhurried eye care for every age, from children's first eye tests to cataract, glaucoma and diabetic eye care.</p>
+    <p class="eyebrow">Cataract & eye specialist in Thane</p>
+    <h1>Clear vision, <em>in experienced hands.</em></h1>
+    <p class="lead">{escape(SITE['doctor'])} is a FAICO-certified cataract and phaco surgeon with more than 5,000 eye surgeries behind her, now caring for families across Thane.</p>
     <div class="cta"><a class="btn" href="contact.html#book">Book an appointment</a><a class="btn btn-ghost" href="services.html">Our services</a></div>
-    <ul class="trust"><li>Comprehensive exams</li><li>Family friendly</li><li>Evidence-based care</li></ul>
+    <ul class="trust"><li>5,000+ surgeries</li><li>FAICO (Cataract)</li><li>English · हिंदी · मराठी</li></ul>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 400 320"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b7f86"/><stop offset="1" stop-color="#0d4b51"/></radialGradient></defs>
-    <path d="M20 160 Q200 10 380 160 Q200 310 20 160Z" fill="#fff" stroke="#0d4b51" stroke-width="6"/>
-    <circle cx="200" cy="160" r="78" fill="url(#g)"/><circle cx="200" cy="160" r="34" fill="#0a2e32"/><circle cx="222" cy="138" r="13" fill="#fff" opacity=".85"/></svg>
-  </div>
+  <figure class="hero-photo">
+    <img src="assets/dr-isha-nirgudkar.jpg" alt="{escape(SITE['doctor'])}, ophthalmologist" width="800" height="1000">
+    <figcaption><strong>{escape(SITE['doctor'])}</strong><span>{escape(DOCTOR['credentials'])}</span></figcaption>
+    <div class="badge"><strong>5,000+</strong><span>surgeries</span></div>
+  </figure>
 </div></section>
+
+<section class="stats"><div class="wrap stats-grid">{stats_html}</div></section>
 
 <section class="section"><div class="wrap">
   <div class="section-head"><p class="eyebrow">What we do</p><h2>Complete eye care under one roof</h2></div>
@@ -139,22 +142,24 @@ def build():
 </div></section>
 
 <section class="section tint"><div class="wrap split">
-  <div class="portrait" aria-hidden="true"><span>IN</span></div>
+  <img class="portrait" src="assets/dr-isha-nirgudkar-sm.jpg" alt="{escape(SITE['doctor'])}" width="400" height="500" loading="lazy">
   <div>
     <p class="eyebrow">Meet your doctor</p>
     <h2>{escape(SITE['doctor'])}</h2>
-    <p>Ophthalmologist practising in Thane, focused on thorough examinations and honest, easy-to-understand advice. Every visit includes time to ask questions and leave knowing exactly what is happening with your eyes.</p>
-    <a class="more" href="about.html">More about the doctor →</a>
+    <p class="creds">{escape(DOCTOR['credentials'])}</p>
+    <p>{escape(DOCTOR['bio'][0])}</p>
+    <ul class="ticks"><li>FAICO in Cataract & Phacoemulsification, earned early in her career</li><li>18-month cataract & IOL fellowship, Sankara Eye Hospital</li><li>Presented at APAO, AIOC and Bombay Ophthalmic Association meetings</li></ul>
+    <a class="btn" href="about.html">Read her full profile</a>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Why patients choose us</p><h2>Care that feels personal</h2></div>
   <div class="grid features">
-    <div><h3>01 · Time to listen</h3><p>Appointments are scheduled so you are not rushed.</p></div>
-    <div><h3>02 · Clear explanations</h3><p>We explain findings in plain language, in English, Marathi or Hindi.</p></div>
+    <div><h3>01 · Surgical experience</h3><p>Thousands of cataract surgeries, including complicated and hard cataracts.</p></div>
+    <div><h3>02 · Clear explanations</h3><p>We explain findings in plain language, in English, Hindi or Marathi.</p></div>
     <div><h3>03 · Evidence first</h3><p>Advice follows current guidance from leading eye-health organisations.</p></div>
-    <div><h3>04 · Close to home</h3><p>Convenient for patients across Thane and nearby areas.</p></div>
+    <div><h3>04 · Close to home</h3><p>A Thane doctor, convenient for patients across Thane and nearby areas, with time to listen.</p></div>
   </div>
 </div></section>
 
@@ -167,24 +172,49 @@ def build():
   <h2>Due for an eye check?</h2><p>Book a comprehensive examination with {escape(SITE['doctor'])}.</p>
   <a class="btn btn-light" href="contact.html#book">Book appointment</a>
 </div></section>
-""", f"{SITE['name']}: eye clinic of {SITE['doctor']} in Thane. Eye exams, cataract, glaucoma, diabetic eye and children's eye care.",
+""", f"{SITE['name']}: eye clinic of {SITE['doctor']} in Thane. FAICO cataract and phaco surgeon with 5,000+ surgeries. Eye exams, cataract surgery, glaucoma and children's eye care.",
          "index.html", CLINIC_SCHEMA)
 
     # About
-    page("about.html", f"About {SITE['doctor']} | {SITE['name']}", f"""
-<section class="page-hero"><div class="wrap"><p class="eyebrow">About</p><h1>{escape(SITE['doctor'])}</h1><p class="lead">Ophthalmologist · {escape(SITE['city'])}</p></div></section>
-<section class="section"><div class="wrap split">
-  <div class="portrait" aria-hidden="true"><span>IN</span></div>
-  <div class="prose">
-    <p>{escape(SITE['doctor'])} founded Nirgudkar Healthcare to give families in Thane eye care that is thorough, modern and easy to understand.</p>
-    <!-- TODO: add verified qualifications, registration number, training and experience -->
-    <h2>Qualifications</h2>
-    <p class="placeholder">Qualifications, medical council registration and training details to be added.</p>
-    <h2>Approach to care</h2>
-    <ul><li>A complete examination at every new visit</li><li>Treatment options explained with their benefits and risks</li><li>Shared decisions, never pressure</li><li>Clear follow-up plans</li></ul>
+    bio = "".join(f"<p>{escape(x)}</p>" for x in DOCTOR["bio"])
+    expertise = "".join(f"<li>{escape(x)}</li>" for x in DOCTOR["expertise"])
+    edu = "".join(f'<li><strong>{escape(t)}</strong><span>{escape(w)}</span></li>' for t, w in DOCTOR["education"])
+    exp = "".join(f'<li><strong>{escape(r)}</strong><span>{escape(w)} · {escape(d)}</span></li>' for r, w, d in DOCTOR["experience"])
+    talks = "".join(f'<li><strong>{escape(t)}</strong><span>{escape(d)}</span></li>' for t, d in DOCTOR["talks"])
+    research = "".join(f"<li>{escape(x)}</li>" for x in DOCTOR["research"])
+    page("about.html", f"About {SITE['doctor']} – Cataract & Phaco Surgeon, Thane | {SITE['name']}", f"""
+<section class="page-hero"><div class="wrap split about-hero">
+  <img class="portrait" src="assets/dr-isha-nirgudkar.jpg" alt="{escape(SITE['doctor'])}" width="800" height="1000">
+  <div>
+    <p class="eyebrow">About the doctor</p><h1>{escape(SITE['doctor'])}</h1>
+    <p class="creds">{escape(DOCTOR['credentials'])}</p>
+    <p class="lead">Consultant ophthalmologist and cataract surgeon, Thane</p>
+    <div class="mini-stats">{stats_html}</div>
+    <a class="btn" href="contact.html#book">Book with Dr Nirgudkar</a>
   </div>
 </div></section>
-""", f"About {SITE['doctor']}, ophthalmologist at {SITE['name']}, Thane.", "about.html")
+<section class="section"><div class="wrap two-col">
+  <div class="prose">
+    <h2>Her story</h2>{bio}
+    <p>She sees patients in {escape(DOCTOR['languages'])}.</p>
+    <h2>Surgical expertise</h2><ul class="ticks">{expertise}</ul>
+    <h2>Research</h2><ul>{research}</ul>
+  </div>
+  <aside>
+    <div class="panel"><h3>Qualifications</h3><ul class="timeline">{edu}</ul></div>
+    <div class="panel"><h3>Experience</h3><ul class="timeline">{exp}</ul></div>
+  </aside>
+</div></section>
+<section class="section tint"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Academics</p><h2>Conferences & presentations</h2></div>
+  <ul class="talks">{talks}</ul>
+</div></section>
+<section class="section"><div class="wrap narrow center-text">
+  <p class="eyebrow">Beyond the clinic</p><h2>Eye care that reaches everyone</h2>
+  <p>From operating on the Lifeline Express in Odisha to rural eye camps in Maharashtra and school screening for underprivileged children, Dr Nirgudkar believes good eye care should be accessible to all. Outside work she has trained in Kathak for eight years and captained her table tennis and squash teams.</p>
+</div></section>
+<section class="cta-band"><div class="wrap"><h2>Considering cataract surgery?</h2><p>Get an honest assessment from an experienced cataract surgeon.</p><a class="btn btn-light" href="contact.html#book">Book a consultation</a></div></section>
+""", f"{SITE['doctor']}: MBBS, DNB, FAICO cataract and phaco surgeon in Thane with 5,000+ eye surgeries.", "about.html", CLINIC_SCHEMA)
 
     # Services
     page("services.html", f"Eye Care Services in Thane | {SITE['name']}", f"""
